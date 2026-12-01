@@ -494,17 +494,17 @@ subroutine setupt(obsLL,odiagLL,lunin,mype,bwork,awork,nele,nobs,is,conv_diagsav
   rstn(1:nobs) = data(id, 1:nobs)
   cstn = transfer(rstn, cstn)
   if ( i_dupobschk_enhanced > 0 ) then
-     l_dupchk_2(1:nobs) = .true.             ! dup obs matching with station ID
+     l_dupchk_2(1:nobs) = .true.           ! dup obs matching with station ID
   else if ( i_dupobschk_enhanced <= 0 ) then
-     l_dupchk_2(1:nobs) = .false.            ! No dup obs matching with station ID
+     l_dupchk_2(1:nobs) = .false.          ! No dup obs matching with station ID
   end if
   stn_kloop: do k=1,nobs
      ikx=nint(data(ikxx,k))
      itype=ictype(ikx)
-     if ( i_dupobschk_enhanced == 180 ) then ! dup obs matching with station ID for surface obs only
+     if ( i_dupobschk_enhanced == 1 ) then ! dup obs matching with station ID for surface obs only
         l_dupchk_2(k) = ((itype >= 180 .and. itype <= 199) .or. (itype >= 280 .and. itype <= 299)) 
      end if
-     stnid_main(k) = adjustl(cstn(k))        ! removing the leading space(s)
+     stnid_main(k) = adjustl(cstn(k))      ! removing the leading space(s)
 !    if first blank was detected, set the following element(s) be space(s)
      stn_iloop: do i=1,7
         if (stnid_main(k)(i:i) == cblank) then
