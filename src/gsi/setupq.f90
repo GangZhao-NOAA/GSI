@@ -277,7 +277,7 @@ subroutine setupq(obsLL,odiagLL,lunin,mype,bwork,awork,nele,nobs,is,conv_diagsav
   character(len=8), dimension(nobs) :: cstn
   character(len=8), dimension(nobs) :: stnid_main
   logical                           :: l_print_loc
-  integer(i_kind),  dimension(nobs) :: l_dupchk_2
+  logical,          dimension(nobs) :: l_dupchk_2
   real(r_kind)                      :: diff_late, diff_lone
   real(r_kind),     dimension(nobs) :: obtime_offset
 
@@ -404,15 +404,15 @@ subroutine setupq(obsLL,odiagLL,lunin,mype,bwork,awork,nele,nobs,is,conv_diagsav
 !          in position 8 (preceded by blanks) is intentionally excluded from the comparison.
   rstn(1:nobs) = data(id, 1:nobs)
   cstn = transfer(rstn, cstn)
-  if ( i_dupobschk_enhanced >= 0 ) then
-     l_dupchk_2(1:nobs) = .true.          ! dup obs matching with station ID
-  else if ( i_dupobschk_enhanced < 0 ) then
-     l_dupchk_2(1:nobs) = .false.         ! No dup obs matching with station ID
+  if ( i_dupobschk_enhanced > 0 ) then
+     l_dupchk_2(1:nobs) = .true.             ! dup obs matching with station ID
+  else if ( i_dupobschk_enhanced <= 0 ) then
+     l_dupchk_2(1:nobs) = .false.            ! No dup obs matching with station ID
   end if
   stn_kloop: do k=1,nobs
      ikx=nint(data(ikxx,k))
      itype=ictype(ikx)
-     if ( i_dupobschk_enhanced == 1 ) then  ! dup obs matching with station ID for surface obs only
+     if ( i_dupobschk_enhanced == 180 ) then ! dup obs matching with station ID for surface obs only
         l_dupchk_2(k) = ((itype >= 180 .and. itype <= 199) .or. (itype >= 280 .and. itype <= 299)) 
      end if
      stnid_main(k) = adjustl(cstn(k))        ! removing the leading space(s)
