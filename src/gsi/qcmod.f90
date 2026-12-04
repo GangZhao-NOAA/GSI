@@ -156,16 +156,18 @@ module qcmod
 !                               <= 0: not using Duplicate station matching based on station ID,
 !                                     only duplicate obs matching based on location (lat/lon & pres if avialble)
 !                                     (default: -1 to disable the duplicate obs matching with station ID)
-!                               >  0: using Duplicate station matching based on both of station ID
-!                                     (duplogic_2) and location (duplogic_1) for all types of obs
-!                                     Note: >0 but not equal to some special values (e.g. 1, see below.)
 !                               =  1: using Duplicate station matching based on both of station ID and location
-!                                     for surface obs only, for other type of obs, duplicate matching with
-!                                     location only.
+!                                     for surface obs of t/q/w, for other types obs of t/q/w (e.g., aircraft,
+!                                     rawinsonde, etc.), duplicate matching with location only.
+!                                     For other obs (e.g., ps, cldch, gust, etc.), matching with
+!                                     station ID and location.
 !                                     Note: a. this dependency on obs-type was implmented only in 
 !                                              subroutines setupt/q/w for now.
 !                                           b. this is recommended for (3D)RTMA run to enable this matching 
 !                                              with station IDs for surface type of observations
+!                               >  1: using Duplicate station matching based on both of station ID and location
+!                                     (duplogic_2) for all types of obs (including t/q/w, ps, cldch, etc., 
+!                                      and surface obs, upper-obs, etc.)
 !    def l_print_obsqc        - logical, to set verbose mode controlling less/more printout
 !                               = .false. verbose mode off (less printout, as default)
 !                               = .true., verbose mode on (more printout for debugging)
