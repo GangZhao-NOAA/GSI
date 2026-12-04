@@ -177,7 +177,6 @@ subroutine setupwspd10m(obsLL,odiagLL,lunin,mype,bwork,awork,nele,nobs,is,conv_d
   character(8),allocatable,dimension(:):: cprvstg,csprvstg
   character(8) c_prvstg,c_sprvstg
   real(r_double) r_prvstg,r_sprvstg
-  character(10) :: obsname
 
   logical:: in_curbin, in_anybin, save_jacobian
   type(wspd10mNode), pointer:: my_head
@@ -257,9 +256,8 @@ subroutine setupwspd10m(obsLL,odiagLL,lunin,mype,bwork,awork,nele,nobs,is,conv_d
   end do
 
 ! Check for duplicate observations at same location
-  obsname='wspd10m'
   call dupcheck(nobs, nele, data, muse, dup, ier, itime, ilate, ilone, id,      &
-                ikxx, obsname, l_closeobs, min_offset)
+                ikxx, myname, l_closeobs, min_offset)
 
 ! If requested, save select data for output to diagnostic file
   if(conv_diagsave)then
