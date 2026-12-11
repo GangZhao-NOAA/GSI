@@ -152,22 +152,26 @@ module qcmod
 !                               used in Duplicate station matching based solely on lat/lon metadata
 !   def epsdup_2              - 2nd tolerance of differences in lat or lon,
 !                               used in Duplicate station matching based on station ID
-!   def i_dupobschk_enhanced  - controlling the usage of enhanced duplicate obs check
-!                               <= 0: not using Duplicate station matching based on station ID,
-!                                     only duplicate obs matching based on location (lat/lon & pres if avialble)
-!                                     (default: -1 to disable the duplicate obs matching with station ID)
-!                               =  1: using Duplicate station matching based on both of station ID and location
-!                                     for surface obs of t/q/w, for other types obs of t/q/w (e.g., aircraft,
-!                                     rawinsonde, etc.), duplicate matching with location only.
-!                                     For other obs (e.g., ps, cldch, gust, etc.), matching with
-!                                     station ID and location.
-!                                     Note: a. this dependency on obs-type was implmented only in 
-!                                              subroutines setupt/q/w for now.
-!                                           b. this is recommended for (3D)RTMA run to enable this matching 
-!                                              with station IDs for surface type of observations
-!                               >  1: using Duplicate station matching based on both of station ID and location
-!                                     (duplogic_2) for all types of obs (including t/q/w, ps, cldch, etc., 
-!                                      and surface obs, upper-obs, etc.)
+!   def i_dupobschk_enhanced  - controlling the usage of enhanced duplicate obs check, hereafter as 
+!                               "duplicate observation matching with station IDs"
+!                               <=0: (means off): disable the duplicate obs matching with station IDs.
+!                                    duplicate obs matching is only based on location (lat/lon & pres if avialble)
+!                                    (default: 0)
+!                               > 0: (means on ): enable the duplicate obs matching with Station IDs for all obs,
+!                                    including T/Q/W, Ps, gust, howv, cldch, etc.
+!                                    Considering the special dependency on observation types (k):
+!                                    = 1: for T/Q/W, duplicate observation matching with station IDs is applied
+!                                         only to surface obs type of T/Q/W (k is in range of 180~199, 280~299);
+!                                         for all the other obs (gust, howv, cldch, etc.), duplicate observation
+!                                         matching with station IDsis applied to all type (any values of k)
+!                                         Note: "=1" is recommended for running (3D)RTMA to enable this matching 
+!                                               with station IDs for surface type of observations
+!                                    > 1: duplicate obs matching with Station IDs is applied to all obs, and
+!                                         all obs type (any values of k). 
+!                                         So if >1, for T/Q/W, matching with station IDs is applied to surface
+!                                         and upper air obs(e.g., radiosonde, aircraft, sat-wind, etc.)
+!                                         Note: if more optional obs type dependencies about enhanced duplicate
+!                                               obs check, various values (e.g., 2, 3) can be set up.
 !    def l_print_obsqc        - logical, to set verbose mode controlling less/more printout
 !                               = .false. verbose mode off (less printout, as default)
 !                               = .true., verbose mode on (more printout for debugging)
@@ -513,7 +517,7 @@ contains
 
     epsdup   = tiny_r_kind      ! tolerance used for Duplicate station matching based solely on lat/lon metadata
     epsdup_2 = tiny_r_kind      ! tolerance 2 for Duplicate station matching based on station ID
-    i_dupobschk_enhanced = -1   ! disable the duplicate obs matching with station ID, only with obs locations
+    i_dupobschk_enhanced = 0    ! disable the duplicate obs matching with station ID, only with obs locations
     l_print_obsqc = .false.     ! verbose mode off in obs-qc check
 
     return
